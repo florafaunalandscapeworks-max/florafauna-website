@@ -300,17 +300,21 @@ textarea{min-height:130px;resize:vertical}
 .card.tip{background:var(--sage-soft);border-style:dashed}
 @media (max-width:1020px){.card.wide{grid-column:auto}}
 
-/* light header text over dark page banners (desktop, before scroll) */
-@media (min-width:861px){
-  body:has(.page-hero) .site-header:not(.scrolled) .nav-links > a:not(.btn),
-  body:has(.page-hero) .site-header:not(.scrolled) .has-sub > a{color:#fff}
-  body:has(.page-hero) .site-header:not(.scrolled) .brand-text strong{color:#fff}
-  body:has(.page-hero) .site-header:not(.scrolled) .brand-text span{color:var(--moss)}
-  body:has(.page-hero) .site-header .sub a{color:var(--spruce)}
-}
+/* ---- exact logo in header, colours taken from the logo (#005800 / #80b050) ---- */
+:root{--logo-dark:#005800;--logo-light:#80b050}
+.site-header,.site-header.scrolled{background:#fff;box-shadow:0 4px 24px -16px rgba(0,60,0,.45);padding:10px 0;backdrop-filter:none}
+.site-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--logo-dark),var(--logo-light) 60%,var(--clay))}
+.brand .logo-img{width:auto;height:70px;border-radius:0;object-fit:contain;transition:none}
+.brand:hover img{transform:none}
+.nav-links a:not(.btn){color:var(--logo-dark)}
+.nav-links a:not(.btn)::after{background:var(--logo-light);height:3px;border-radius:3px}
+.hero{padding-top:170px}
+.page.hero{padding-top:170px}
+.foot-logo{display:inline-block;background:#fff;border-radius:14px;padding:10px 14px;margin-bottom:1.2rem}
+.foot-logo .logo-img{height:58px;width:auto}
 @media (max-width:860px){
-  body:has(.page-hero):not(.menu-open) .site-header:not(.scrolled) .brand-text strong{color:#fff}
-  body:has(.page-hero):not(.menu-open) .site-header:not(.scrolled) .menu-btn span,
-  body:has(.page-hero):not(.menu-open) .site-header:not(.scrolled) .menu-btn span::before,
-  body:has(.page-hero):not(.menu-open) .site-header:not(.scrolled) .menu-btn span::after{background:#fff}
+  .brand .logo-img{height:50px}
+  .menu-btn span,.menu-btn span::before,.menu-btn span::after{background:var(--logo-dark)}
+  .nav-links{background:#fff}
 }
+@media (max-width:420px){.brand .logo-img{height:42px}}
