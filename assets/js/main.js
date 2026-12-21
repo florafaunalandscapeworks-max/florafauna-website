@@ -174,4 +174,30 @@
 
   // footer year
   var y = d.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
+
+  // count-up numbers
+  (function () {
+    var els = d.querySelectorAll('[data-count]');
+    if (!els.length) return;
+    function run(el) {
+      var to = parseInt(el.getAttribute('data-count'), 10), t0 = null, dur = 1400;
+      function step(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / dur, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    }
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.textContent = e.getAttribute('data-count'); }); return; }
+    var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { run(e.target); o.unobserve(e.target); } }); }, { threshold: 0.4 });
+    els.forEach(function (e) { o.observe(e); });
+  })();
+
+  // tabs
+  d.querySelectorAll('[data-tabs]').forEach(function (box) {
+    var btns = box.querySelectorAll('[data-tab]'), panels = box.querySelectorAll('[data-panel]');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = b.getAttribute('data-tab');
+        btns.forEach(function (x) { x.classList.toggle('on', x === b); });
+        panels.forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-panel') === i); });
+      });
+    });
+  });
 })();
