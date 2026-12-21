@@ -394,3 +394,11 @@ textarea{min-height:130px;resize:vertical}
   .hs-arrows button{width:42px;height:42px}
 }
 @media (max-width:420px){.hs-dot{width:26px}.hero-cta .btn{padding:.85rem 1.3rem}}
+
+/* ================= Parallax background section ================= */
+.has-px{position:relative;overflow:hidden;isolation:isolate}
+.px-bg{position:absolute;left:0;right:0;top:-15%;height:130%;z-index:-2;background:url(/assets/images/process-bg.jpg) center/cover no-repeat;will-change:transform}
+.has-px::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,42,36,.72) 0%,rgba(10,42,36,.46) 50%,rgba(10,42,36,.74) 100%)}
+.has-px .step{background:rgba(10,42,36,.55);backdrop-filter:blur(6px);border-color:rgba(255,255,255,.2)}
+.has-px .step:hover{background:rgba(10,42,36,.72)}
+@media (prefers-reduced-motion:reduce){.px-bg{transform:none !important}}
