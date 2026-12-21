@@ -411,3 +411,21 @@ textarea{min-height:130px;resize:vertical}
   .site-header,.site-header.scrolled{padding:8px 0}
   .hs-content{padding-top:84px}
 }
+
+/* about page images (each accepts .jpg first, .png fallback) */
+.px-about-hero{background:url(/assets/images/about-hero.jpg) center/cover no-repeat,url(/assets/images/about-hero.png) center/cover no-repeat}
+.px-about-values{background:url(/assets/images/about-values.jpg) center/cover no-repeat,url(/assets/images/about-values.png) center/cover no-repeat}
+.page-hero.has-px{background:var(--spruce)}
+.page-hero.has-px::before{background:linear-gradient(90deg,rgba(10,42,36,.86) 0%,rgba(10,42,36,.55) 55%,rgba(10,42,36,.25) 100%)}
+.page-hero.has-px .container{position:relative;z-index:1}
+.page-hero.has-px h1,.page-hero.has-px p,.page-hero.has-px .crumbs{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.values-px::before{background:linear-gradient(180deg,rgba(10,42,36,.82) 0%,rgba(10,42,36,.62) 50%,rgba(10,42,36,.86) 100%)}
+.values-px .section-head h2{color:#fff}
+.values-px .section-head .eyebrow{color:var(--moss)}.values-px .section-head .eyebrow::before{background:var(--moss)}
+.values-px .card{background:rgba(10,42,36,.55);border-color:rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+.values-px .card h3{color:#fff}.values-px .card p{color:rgba(255,255,255,.82)}
+.values-px .card .ico{background:rgba(255,255,255,.12);color:var(--moss)}
+.cta{background:linear-gradient(90deg,rgba(10,42,36,.82) 0%,rgba(10,42,36,.5) 60%,rgba(10,42,36,.3) 100%),url(/assets/images/about-cta.jpg) center/cover no-repeat,url(/assets/images/about-cta.png) center/cover no-repeat,var(--clay)}
+.cta::after{display:none}
+.cta p{text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.values-px .card::before,.values-px .card::after{display:none}
