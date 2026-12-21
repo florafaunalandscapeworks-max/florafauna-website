@@ -1,3 +1,4 @@
+[README.md](https://github.com/user-attachments/files/36638011/README.md)
 # Flora and Fauna Landscape Works L.L.C website
 
 Static multi-page website (no build step). Pure HTML, CSS and JavaScript.
@@ -9,6 +10,6 @@ Static multi-page website (no build step). Pure HTML, CSS and JavaScript.
    Keep Tasjeel nameservers and only add the A / CNAME records, so email keeps working.
 
 ## Editing
-- Contact details: search for `052 441 9636`, `056 430 6270`, `info@florafaunalandscape.ae` and the address.
+- Contact details: search for `056 430 6270`, `info@florafaunalandscape.ae` and the address.
 - Colours: `assets/css/style.css`, `:root` variables at the top.
 - Projects: duplicate an `<article class="proj">` block in `projects.html` and replace the SVG illustration inside `.thumb` with an `<img>`.
