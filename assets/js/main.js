@@ -112,6 +112,29 @@
     go(0);
   })();
 
+
+  // parallax backgrounds (image moves slower than the page)
+  (function () {
+    var els = d.querySelectorAll('[data-px]');
+    if (!els.length) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var vh = window.innerHeight;
+      els.forEach(function (el) {
+        var r = el.parentNode.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); // 1 (entering) .. -1 (leaving)
+        el.style.transform = 'translate3d(0,' + (-p * 10).toFixed(2) + '%,0)';
+      });
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+    update();
+  })();
+
   // project filters
   var fb = d.querySelectorAll('.filters button');
   fb.forEach(function (b) {
