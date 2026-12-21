@@ -402,3 +402,12 @@ textarea{min-height:130px;resize:vertical}
 .has-px .step{background:rgba(10,42,36,.55);backdrop-filter:blur(6px);border-color:rgba(255,255,255,.2)}
 .has-px .step:hover{background:rgba(10,42,36,.72)}
 @media (prefers-reduced-motion:reduce){.px-bg{transform:none !important}}
+
+/* mobile header: emblem icon only (full logo is too small to read on phones) */
+.logo-icon{display:none}
+@media (max-width:860px){
+  .site-header .brand .logo-wide{display:none}
+  .site-header .brand .logo-icon{display:block;height:56px;width:auto}
+  .site-header,.site-header.scrolled{padding:8px 0}
+  .hs-content{padding-top:84px}
+}
