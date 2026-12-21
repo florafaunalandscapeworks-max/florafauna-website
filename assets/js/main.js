@@ -162,7 +162,7 @@
     }
     form.querySelector('[data-send="wa"]').addEventListener('click', function () {
       if (!form.reportValidity()) return;
-      window.open('https://wa.me/971524419636?text=' + encodeURIComponent(compose()), '_blank', 'noopener');
+      window.open('https://wa.me/971564306270?text=' + encodeURIComponent(compose()), '_blank', 'noopener');
     });
     form.querySelector('[data-send="mail"]').addEventListener('click', function () {
       if (!form.reportValidity()) return;
