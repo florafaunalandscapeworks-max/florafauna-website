@@ -52,6 +52,66 @@
     }
   });
 
+
+  // hero slider
+  (function () {
+    var hs = d.querySelector('.hs'); if (!hs) return;
+    var slides = hs.querySelectorAll('.hs-slide'), n = slides.length;
+    var dotsBox = hs.querySelector('.hs-dots'), count = hs.querySelector('.hs-count b');
+    var MS = 6500, idx = 0, timer = null;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    hs.style.setProperty('--hs-ms', MS + 'ms');
+    var dots = [];
+    for (var i = 0; i < n; i++) {
+      (function (k) {
+        var b = d.createElement('button');
+        b.className = 'hs-dot' + (k === 0 ? ' on' : '');
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-label', 'Go to slide ' + (k + 1));
+        b.addEventListener('click', function () { go(k, true); });
+        dotsBox.appendChild(b); dots.push(b);
+      })(i);
+    }
+    function go(k, user) {
+      idx = (k + n) % n;
+      slides.forEach(function (s, j) {
+        s.classList.toggle('on', j === idx);
+        s.setAttribute('aria-hidden', j === idx ? 'false' : 'true');
+      });
+      dots.forEach(function (b, j) {
+        b.classList.remove('on'); void b.offsetWidth; // restart fill animation
+        if (j === idx) b.classList.add('on');
+        b.setAttribute('aria-selected', j === idx);
+      });
+      if (count) count.textContent = ('0' + (idx + 1)).slice(-2);
+      if (!hs.classList.contains('paused') || user) schedule();
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (reduce) return;
+      timer = setTimeout(function () { go(idx + 1); }, MS);
+    }
+    function pause() { hs.classList.add('paused'); clearTimeout(timer); }
+    function resume() { hs.classList.remove('paused'); go(idx); }
+    hs.querySelector('.hs-next').addEventListener('click', function () { go(idx + 1, true); });
+    hs.querySelector('.hs-prev').addEventListener('click', function () { go(idx - 1, true); });
+    hs.addEventListener('mouseenter', pause); hs.addEventListener('mouseleave', resume);
+    hs.addEventListener('focusin', pause); hs.addEventListener('focusout', resume);
+    d.addEventListener('visibilitychange', function () { d.hidden ? pause() : resume(); });
+    d.addEventListener('keydown', function (e) {
+      if (!hs.contains(d.activeElement)) return;
+      if (e.key === 'ArrowRight') go(idx + 1, true);
+      if (e.key === 'ArrowLeft') go(idx - 1, true);
+    });
+    var sx = null;
+    hs.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; pause(); }, { passive: true });
+    hs.addEventListener('touchend', function (e) {
+      if (sx !== null) { var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 45) go(idx + (dx < 0 ? 1 : -1), true); }
+      sx = null; resume();
+    }, { passive: true });
+    go(0);
+  })();
+
   // project filters
   var fb = d.querySelectorAll('.filters button');
   fb.forEach(function (b) {
