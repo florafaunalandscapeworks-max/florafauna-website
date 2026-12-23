@@ -561,3 +561,6 @@ textarea{min-height:130px;resize:vertical}
 .lb button{position:absolute;top:18px;right:22px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--spruce);font-size:1.6rem;cursor:pointer}
 @media (max-width:860px){.dgrid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:540px){.dgrid{grid-template-columns:1fr}.ba-handle i{width:38px;height:38px}}
+/* dropdown sits above the header accent line */
+.sub{z-index:5}
+.has-sub>.sub::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
