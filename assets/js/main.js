@@ -143,7 +143,7 @@
       b.classList.add('on');
       var f = b.getAttribute('data-f');
       d.querySelectorAll('.proj').forEach(function (p) {
-        p.classList.toggle('hide', f !== 'all' && p.getAttribute('data-cat') !== f);
+        p.classList.toggle('hide', f !== 'all' && (p.getAttribute('data-cat') || '').split(' ').indexOf(f) === -1);
       });
     });
   });
@@ -200,4 +200,42 @@
       });
     });
   });
+
+  // before / after sliders
+  d.querySelectorAll('[data-ba]').forEach(function (box) {
+    var rng = box.querySelector('.ba-range'), bef = box.querySelector('.ba-before'), hd = box.querySelector('.ba-handle');
+    function set(v) { bef.style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)'; hd.style.left = v + '%'; }
+    rng.addEventListener('input', function () { set(+rng.value); });
+    set(50);
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      set(96);
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return; io.disconnect();
+          var t0 = null;
+          (function step(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 1500, 1), v = 96 - 46 * (1 - Math.pow(1 - p, 3)); rng.value = v; set(v); if (p < 1) requestAnimationFrame(step); })(performance.now());
+        });
+      }, { threshold: 0.5 });
+      io.observe(box);
+    }
+  });
+
+  // lightbox
+  (function () {
+    var items = d.querySelectorAll('[data-zoom]');
+    if (!items.length) return;
+    var lb = d.createElement('div'); lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', 'Image viewer');
+    lb.innerHTML = '<button type="button" aria-label="Close">&times;</button><img alt="">';
+    d.body.appendChild(lb);
+    var im = lb.querySelector('img');
+    function open(src, alt) { im.src = src; im.alt = alt || ''; lb.classList.add('on'); }
+    function close() { lb.classList.remove('on'); }
+    items.forEach(function (el) {
+      function go() { var i = el.querySelector('img'); open(el.getAttribute('data-zoom'), i ? i.alt : ''); }
+      el.addEventListener('click', go);
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+    lb.addEventListener('click', function (e) { if (e.target !== im) close(); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
 })();
