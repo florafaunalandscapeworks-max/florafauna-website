@@ -506,3 +506,21 @@ textarea{min-height:130px;resize:vertical}
 }
 @media (max-width:540px){.stat{padding:.4rem .4rem}.stat>span{font-size:.8rem}}
 @media (prefers-reduced-motion:reduce){.tl::before{transform:none}.tl-n{transform:none}}
+
+/* ===== services hero slider + image cards ===== */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hs.hs-page{height:80svh;min-height:540px;max-height:720px}
+.hs-page .hs-title{font-size:clamp(2.2rem,5vw,3.8rem)}
+.stats-strip.after-hs{margin-top:34px}
+.card.bgc{position:relative;overflow:hidden;isolation:isolate;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;border:0;background:linear-gradient(135deg,var(--spruce),var(--spruce-2));color:#fff}
+.card.bgc::before{display:none}
+.card.bgc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(6,34,28,.92) 0%,rgba(6,34,28,.6) 48%,rgba(6,34,28,.2) 100%);transition:opacity .4s}
+.bgc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card.bgc:hover .bgc-img{transform:scale(1.08)}
+.card.bgc .tag-soft{position:absolute;top:1.3rem;right:1.3rem;margin:0;background:rgba(255,255,255,.92);color:var(--spruce)}
+.card.bgc .ico{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);margin-bottom:.9rem}
+.card.bgc h3{color:#fff}.card.bgc p{color:rgba(255,255,255,.86)}.card.bgc .more{color:var(--moss)}
+.light-px{background:var(--cream)}
+.light-px::before{background:rgba(251,248,241,.88)!important}
+.light-px .px-bg{opacity:.9}
+@media (max-width:860px){.hs.hs-page{height:76svh;min-height:520px}.card.bgc{min-height:300px}}
