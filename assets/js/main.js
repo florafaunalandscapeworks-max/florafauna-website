@@ -239,3 +239,47 @@
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   })();
 })();
+
+/* smooth inertia scroll (Lenis) + soft page transitions */
+(function () {
+  var d = document, root = d.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
+
+  // soft page fade
+  if (!reduce) {
+    root.classList.add('pg-in');
+    window.addEventListener('pageshow', function (e) { if (e.persisted) root.classList.remove('pg-out'); });
+    d.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      if (a.target && a.target !== '_self') return;
+      var u = a.getAttribute('href');
+      if (!u || u.charAt(0) === '#' || /^(mailto:|tel:|https?:\/\/(?!www\.florafaunalandscape\.ae|florafaunalandscape\.ae))/i.test(u) || a.hasAttribute('download')) return;
+      e.preventDefault();
+      root.classList.add('pg-out');
+      setTimeout(function () { window.location.href = a.href; }, 220);
+    });
+  }
+
+  // inertia scroll for mouse/trackpad users only (touch stays native)
+  if (reduce || !fine) return;
+  var s = d.createElement('script');
+  s.src = '/assets/js/lenis.min.js';
+  s.onload = function () {
+    if (!window.Lenis) return;
+    var lenis = new Lenis({ duration: 1.1, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
+    root.classList.add('lenis');
+    function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+    d.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (a && a.getAttribute('href').length > 1) {
+        var t = d.querySelector(a.getAttribute('href'));
+        if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -80 }); }
+      }
+    });
+    window.__lenis = lenis;
+  };
+  d.head.appendChild(s);
+})();
