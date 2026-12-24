@@ -572,3 +572,10 @@ html{scroll-behavior:auto}
 html.pg-in body{animation:pgIn .45s ease both}
 html.pg-out body{opacity:0;transition:opacity .2s ease}
 @media (prefers-reduced-motion:reduce){html.pg-in body{animation:none}}
+
+/* parallax on the compositor (no JS, no shaking) where supported */
+@supports (animation-timeline: view()){
+  .has-px{view-timeline-name:--px;view-timeline-axis:block}
+  .px-bg{animation:pxmove linear both;animation-timeline:--px;animation-range:cover 0% cover 100%;will-change:transform}
+  @keyframes pxmove{from{transform:translate3d(0,-10%,0)}to{transform:translate3d(0,10%,0)}}
+}
