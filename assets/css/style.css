@@ -564,3 +564,11 @@ textarea{min-height:130px;resize:vertical}
 /* dropdown sits above the header accent line */
 .sub{z-index:5}
 .has-sub>.sub::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+/* smooth scroll + page fade */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+html{scroll-behavior:auto}
+@keyframes pgIn{from{opacity:0}to{opacity:1}}
+html.pg-in body{animation:pgIn .45s ease both}
+html.pg-out body{opacity:0;transition:opacity .2s ease}
+@media (prefers-reduced-motion:reduce){html.pg-in body{animation:none}}
