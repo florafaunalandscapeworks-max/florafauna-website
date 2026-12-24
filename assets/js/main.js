@@ -118,6 +118,8 @@
     var els = d.querySelectorAll('[data-px]');
     if (!els.length) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // browsers with scroll-driven CSS animations move the backgrounds on the compositor: no JS jitter
+    if (window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) return;
     var ticking = false;
     function update() {
       ticking = false;
@@ -132,6 +134,7 @@
     function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
     window.addEventListener('scroll', req, { passive: true });
     window.addEventListener('resize', req);
+    window.__pxUpdate = update;
     update();
   })();
 
@@ -270,7 +273,7 @@
     if (!window.Lenis) return;
     var lenis = new Lenis({ duration: 1.1, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
     root.classList.add('lenis');
-    function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+    function raf(t) { lenis.raf(t); if (window.__pxUpdate) window.__pxUpdate(); requestAnimationFrame(raf); }
     requestAnimationFrame(raf);
     d.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"]');
